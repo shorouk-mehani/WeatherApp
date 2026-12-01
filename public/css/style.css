@@ -1,0 +1,306 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Background matched to the user's reference screenshot. */
+body {
+    min-height: 100vh;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #fff;
+    overflow-x: hidden;
+    background-color: #26347f;
+    background-image:
+        radial-gradient(ellipse 35% 48% at 4% 10%, rgba(238, 248, 255, .98) 0%, rgba(196, 221, 248, .76) 36%, rgba(122, 166, 220, .18) 72%, transparent 100%),
+        radial-gradient(ellipse 45% 75% at 0% 90%, rgba(25, 102, 177, .95) 0%, rgba(34, 91, 164, .68) 48%, transparent 100%),
+        radial-gradient(ellipse 34% 75% at 100% 4%, rgba(255, 139, 77, .98) 0%, rgba(220, 91, 65, .78) 56%, transparent 100%),
+        radial-gradient(ellipse 38% 80% at 100% 100%, rgba(244, 99, 50, .92) 0%, rgba(175, 58, 76, .62) 55%, transparent 100%),
+        linear-gradient(90deg,
+            #386fb0 0%,
+            #294f9d 22%,
+            #263f91 34%,
+            #243b8a 34.2%,
+            #25357f 56%,
+            #281a65 66%,
+            #38205f 76%,
+            #a84a55 89%,
+            #ed7547 100%);
+    background-attachment: fixed;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* Soft light on the left, a warm glow on the right, and the faint diagonal
+   light streak visible in the reference screenshot. */
+body::before {
+    background:
+        linear-gradient(113deg, transparent 0 46%, rgba(255,255,255,.10) 47%, rgba(255,255,255,.035) 48%, transparent 49.5%),
+        linear-gradient(90deg, transparent 0 33.8%, rgba(13, 35, 105, .18) 34%, transparent 35%),
+        radial-gradient(ellipse at 8% 14%, rgba(255,255,255,.24), transparent 23%),
+        radial-gradient(ellipse at 93% 74%, rgba(255,126,64,.20), transparent 30%);
+    filter: blur(2px);
+}
+
+body::after {
+    background: linear-gradient(113deg, transparent 0 47.5%, rgba(255,255,255,.07) 48%, transparent 49%);
+}
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 28px 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.weather-card {
+    width: 410px;
+    max-width: 100%;
+    padding: 40px 36px 34px;
+    border: 1px solid rgba(255,255,255,.24);
+    border-radius: 23px;
+    background: rgba(38, 43, 65, .48);
+    box-shadow: 0 15px 38px rgba(8, 13, 48, .30);
+    backdrop-filter: blur(13px);
+    -webkit-backdrop-filter: blur(13px);
+    animation: cardEnter .65s ease both;
+    transition: padding .45s ease, width .45s ease, box-shadow .35s ease;
+}
+
+.weather-card.has-results {
+    padding-bottom: 34px;
+    box-shadow: 0 20px 48px rgba(8, 13, 48, .38);
+}
+
+h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+    text-shadow: 0 2px 7px rgba(0,0,0,.28);
+}
+
+.title-icon { font-size: 32px; }
+
+.search-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+}
+
+.input-wrap {
+    position: relative;
+    width: 72%;
+}
+
+input {
+    width: 100%;
+    height: 44px;
+    padding: 0 34px 0 13px;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(255,255,255,.97);
+    color: #27324b;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    transition: box-shadow .2s ease, transform .2s ease;
+}
+
+input:focus {
+    border-color: #62d9f4;
+    box-shadow: 0 0 0 4px rgba(76,201,235,.24);
+    transform: scale(1.025);
+}
+
+.clear-button {
+    display: none;
+    position: absolute;
+    top: 50%;
+    right: 7px;
+    transform: translateY(-50%);
+    width: 23px;
+    min-width: 23px;
+    height: 23px;
+    padding: 0;
+    border-radius: 50%;
+    background: #e7edf5;
+    color: #526079;
+    font-size: 18px;
+    line-height: 20px;
+}
+.clear-button.visible { display: block; }
+.clear-button:hover { transform: translateY(-50%) scale(1.12); }
+
+#searchButton {
+    min-width: 130px;
+    height: 43px;
+    padding: 0 19px;
+    border: 0;
+    border-radius: 11px;
+    color: white;
+    background: linear-gradient(110deg, #12bfd0, #078fc7);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 13px rgba(0, 128, 190, .2);
+    transition: background .2s, transform .2s, width .25s ease;
+}
+
+#searchButton:hover {
+    background: linear-gradient(110deg, #25d5e3, #0878c7);
+    transform: translateY(-2px) scale(1.045);
+}
+#searchButton:active { transform: scale(.96); }
+#searchButton:disabled { cursor: wait; }
+#searchButton.is-loading { min-width: 45px; width: 45px; padding: 0; }
+
+.button-spinner {
+    display: none;
+    width: 18px;
+    height: 18px;
+    margin: auto;
+    border: 2px solid rgba(255,255,255,.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+}
+
+.loading, .error {
+    min-height: 0;
+    margin-top: 11px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    text-align: center;
+}
+.loading:empty, .error:empty { display: none; }
+.loading { color: #bcefff; }
+.error { color: #ffd0d0; }
+
+.results {
+    display: grid;
+    gap: 12px;
+    margin-top: 24px;
+    animation: resultsExpand .45s ease both;
+}
+.hidden { display: none !important; }
+
+.result-row {
+    min-height: 73px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 16px;
+    background: rgba(218, 232, 255, .27);
+    box-shadow: 0 4px 12px rgba(9, 15, 49, .18);
+    opacity: 0;
+    animation: rowEnter .42s ease forwards;
+    transform-origin: center;
+    transition: transform .22s ease, background .22s ease, box-shadow .22s ease;
+    cursor: default;
+}
+
+/* Hovering a result row enlarges it, as in the reference video. */
+.result-row:hover,
+.result-row:focus-visible {
+    transform: scale(1.055);
+    background: rgba(225, 241, 255, .43);
+    box-shadow: 0 8px 19px rgba(9, 15, 49, .27);
+    outline: none;
+    z-index: 2;
+}
+.result-icon {
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    display: grid;
+    place-items: center;
+    color: #9cf3ff;
+    font-size: 21px;
+}
+.result-label {
+    color: rgba(255,255,255,.94);
+    font-size: 15px;
+    white-space: nowrap;
+}
+.result-row strong {
+    margin-left: 0;
+    max-width: 55%;
+    overflow-wrap: anywhere;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.result-row:nth-child(1) { animation-delay: .08s; }
+.result-row:nth-child(2) { animation-delay: .18s; }
+.result-row:nth-child(3) { animation-delay: .28s; }
+.result-row:nth-child(4) { animation-delay: .38s; }
+
+@keyframes cardEnter {
+    from { opacity: 0; transform: translateY(12px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes rowEnter {
+    from { opacity: 0; translate: 0 10px; }
+    to { opacity: 1; translate: 0 0; }
+}
+@keyframes resultsExpand {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 480px) {
+    .weather-card { width: 390px; padding: 30px 22px 26px; }
+    h1 { font-size: 28px; }
+    .title-icon { font-size: 27px; }
+    .input-wrap { width: 85%; }
+    .result-row { min-height: 62px; padding: 10px 12px; }
+    .result-label, .result-row strong { font-size: 12px; }
+}
+
+/* Smoothly grow from the search-only card into the results card. */
+.weather-card {
+    max-height: 290px;
+    overflow: hidden;
+    transition: max-height .55s ease, padding .45s ease, width .45s ease, box-shadow .35s ease;
+}
+.weather-card.has-results {
+    max-height: 780px;
+}
+
+/* Keep each result in one horizontal line, like the video. */
+.result-row {
+    justify-content: flex-start;
+}
+.result-row strong {
+    margin-left: 3px;
+    text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

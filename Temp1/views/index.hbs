@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <main class="screen">
+        <section class="weather-card" id="weatherCard">
+            <h1><span class="title-icon">🌤</span> Weather App</h1>
+
+            <form id="form1" class="search-form">
+                <div class="input-wrap">
+                    <input type="text" id="address" placeholder="Enter country" autocomplete="off">
+                </div>
+                <button type="submit" id="searchButton">
+                    <span id="buttonText">Get Weather</span>
+                    <span id="buttonSpinner" class="button-spinner" aria-hidden="true"></span>
+                </button>
+            </form>
+
+            <p id="loading" class="loading" aria-live="polite"></p>
+            <p id="error" class="error" role="alert"></p>
+
+            <section id="weatherResult" class="results hidden" aria-live="polite">
+                <div class="result-row" tabindex="0">
+                    <span class="result-icon">📍</span>
+                    <span class="result-label">Country:</span>
+                    <strong id="country"></strong>
+                </div>
+                <div class="result-row" tabindex="0">
+                    <span class="result-icon">🌐</span>
+                    <span class="result-label">Latitude:</span>
+                    <strong id="latitude"></strong>
+                </div>
+                <div class="result-row" tabindex="0">
+                    <span class="result-icon">🌐</span>
+                    <span class="result-label">Longitude:</span>
+                    <strong id="longitude"></strong>
+                </div>
+                <div class="result-row" tabindex="0">
+                    <span class="result-icon">🌤</span>
+                    <span class="result-label">Temperature:</span>
+                    <strong id="temperature"></strong>
+                </div>
+            </section>
+        </section>
+    </main>
+    <script src="/js/script.js"></script>
+</body>
+</html>
